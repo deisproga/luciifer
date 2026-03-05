@@ -1,0 +1,16 @@
+{% extends "tasks/base.html" %}
+{% block content %}
+<h2>📤 Исходящие</h2>
+<ul>
+    {% for msg in messages %}
+        <li>
+            <strong>Кому:</strong> {{ msg.recipient.username }} <br>
+            <strong>Тема:</strong> {{ msg.subject }} <br>
+            {{ msg.body|truncatewords:10 }} <br>
+            <small>{{ msg.timestamp }}</small>
+        </li>
+    {% empty %}
+        <p>Нет отправленных сообщений.</p>
+    {% endfor %}
+</ul>
+{% endblock %}

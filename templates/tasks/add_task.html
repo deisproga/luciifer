@@ -1,0 +1,19 @@
+{% extends 'tasks/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="add-task-container">
+  <h2>Добавить грех 🩸</h2>
+  <form method="post">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Название греха" required><br>
+    <textarea name="description" placeholder="Подробности мучений"></textarea><br>
+    <select name="priority">
+      <option value="🔥">Адски важно</option>
+      <option value="😈">Норм</option>
+      <option value="🪦">Похуй</option>
+    </select><br>
+    <button type="submit">Записать в книгу грехов 🔥</button>
+  </form>
+</div>
+{% endblock %}

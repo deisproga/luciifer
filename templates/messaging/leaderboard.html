@@ -1,0 +1,26 @@
+{% extends "tasks/base.html" %}
+{% block title %}Лидерборд{% endblock %}
+{% block content %}
+<h2>Лидерборд грешников</h2>
+<table class="leaderboard">
+  <thead><tr><th>#</th><th>Игрок</th><th>Ранг</th><th>Очки</th><th>Действие</th></tr></thead>
+  <tbody>
+    {% for p in players %}
+    <tr class="{% if forloop.counter <= 3 %}top{% endif %}">
+      <td>{{ forloop.counter }}</td>
+      <td><a href="{% url 'messaging:profile' p.username %}">{{ p.username }}</a></td>
+      <td>{{ p.get_rank_display|default:'—' }}</td>
+      <td>{{ p.score }}</td>
+      <td>
+        {% if user != p %}
+          <a class="btn" href="{% url 'messaging:compose_to' p.username %}">Написать</a>
+          <a class="btn" href="{% url 'messaging:thread' p.username %}">Чат</a>
+        {% else %}
+          — ты
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "tasks/base.html" %}
+{% block content %}
+<h2>Входящие</h2>
+{% for m in messages %}
+  <div class="comment-card {% if not m.is_read %}unread{% endif %}">
+    <p><strong><a href="{% url 'messaging:thread' m.sender.username %}">{{ m.sender.username }}</a></strong> — {{ m.created_at }}</p>
+    <p>{{ m.text|truncatechars:200 }}</p>
+  </div>
+{% empty %}
+  <p>Пусто.</p>
+{% endfor %}
+{% endblock %}

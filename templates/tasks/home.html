@@ -1,0 +1,26 @@
+{% extends 'tasks/base.html' %}
+{% load static %}
+
+
+{% block content %}
+    <h2>Добро пожаловать, смертный.</h2>
+    <div class="tasks-container">
+      {% if tasks %}
+        {% for task in tasks %}
+          <div class="task-card {% if task.completed %}completed{% endif %}">
+            <h3>{{ task.title }}</h3>
+            <p>{{ task.description }}</p>
+            <p>Приоритет: {{ task.get_priority_display }}</p>
+            <p>Статус: {% if task.completed %}✅ Завершён {% else %}❌ Ещё тлеет {% endif %}</p>
+            <p><small>Создан: {{ task.created|date:"d.m.Y H:i" }}</small></p>
+            <a href="{% url 'edit_task' task.id %}" class="btn btn-edit">✏️ Редактировать</a>
+            <a href="{% url 'delete_task' task.id %}" class="btn btn-delete" onclick="return confirm('Ты точно хочешь удалить этот грех?');">🗑️ Удалить</a>
+            <a href="{% url 'task_detail' task.id %}">{{ task.title }}</a>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>Ты пока чист... Но это ненадолго 😈</p>
+      {% endif %}
+    </div>
+    <p>Это твоя личная система продуктивности под присмотром Люцифера.</p>
+{% endblock %}

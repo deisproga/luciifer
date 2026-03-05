@@ -1,0 +1,176 @@
+/* 🎩 Шрифты */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Open+Sans&display=swap');
+
+/* 🌌 Общий фон */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Open Sans', sans-serif;
+    background: radial-gradient(circle at top, #1a0000, #050505 85%);
+    background-size: 200% 200%;
+    animation: bgPulse 10s ease-in-out infinite;
+    color: #f5f5f5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+@keyframes bgPulse {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* 🔥 Заголовок с живым огнём */
+header {
+    background: linear-gradient(270deg, #1a0000, #3a0000, #660000, #8b0000);
+    background-size: 400% 400%;
+    animation: fireGradient 8s ease infinite;
+    padding: 2rem 1rem;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.6), inset 0 0 25px rgba(255, 215, 0, 0.3);
+    border-bottom: 2px solid crimson;
+}
+
+@keyframes fireGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header h1 {
+    font-family: 'Cinzel Decorative', cursive;
+    color: #ff4444;
+    font-size: 3.5rem;
+    letter-spacing: 4px;
+    margin: 0;
+    text-shadow:
+        0 0 15px red,
+        0 0 30px crimson,
+        0 0 50px #ff3333,
+        0 0 70px rgba(255, 50, 50, 0.8),
+        0 0 90px gold;
+    animation: glowPulse 3s infinite ease-in-out;
+}
+
+@keyframes glowPulse {
+    0%, 100% { text-shadow: 0 0 15px crimson, 0 0 30px red; }
+    50% { text-shadow: 0 0 25px gold, 0 0 50px crimson; }
+}
+
+/* 🔗 Навигация */
+nav {
+    margin-top: 1rem;
+}
+nav a {
+    color: #ff8888;
+    margin: 0 16px;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    transition: 0.3s;
+}
+nav a:hover {
+    color: gold;
+    text-shadow: 0 0 12px gold, 0 0 25px orange, 0 0 35px red;
+}
+
+/* 📜 Контент */
+main {
+    flex: 1;
+    padding: 2rem;
+    max-width: 950px;
+    margin: auto;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+/* 📝 Формы */
+form {
+    background-color: rgba(20, 20, 20, 0.97);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.4), 0 0 50px rgba(255, 215, 0, 0.2);
+    border: 1px solid crimson;
+    backdrop-filter: blur(5px);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 1rem;
+    background-color: #2e2e2e;
+    border: 1px solid crimson;
+    border-radius: 6px;
+    color: #fff;
+    transition: 0.3s;
+}
+input:focus, textarea:focus {
+    outline: none;
+    border-color: gold;
+    box-shadow: 0 0 15px gold;
+}
+
+/* 🔘 Живые кнопки */
+button, .btn-primary {
+    background: linear-gradient(90deg, #8b0000, #d10000, #ff4444, #8b0000);
+    background-size: 300% 300%;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    box-shadow: 0 0 15px crimson, 0 0 25px rgba(255, 215, 0, 0.4);
+    animation: flameMove 6s infinite linear;
+}
+@keyframes flameMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+button:hover, .btn-primary:hover {
+    background: linear-gradient(90deg, crimson, gold, crimson);
+    box-shadow: 0 0 25px gold, 0 0 50px crimson;
+    transform: scale(1.07) rotate(-1deg);
+}
+
+/* 📦 Карточки */
+.task-card {
+    background: rgba(40, 0, 0, 0.88);
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid crimson;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.4), 0 0 30px rgba(255, 215, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.task-card:hover {
+    transform: translateY(-5px) scale(1.02) rotate(0.5deg);
+    box-shadow: 0 0 25px crimson, 0 0 35px gold;
+}
+
+/* 💬 Комментарии */
+.comment-card {
+    background: rgba(80, 0, 0, 0.8);
+    padding: 10px 15px;
+    border-left: 5px solid gold;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 0 12px gold;
+}
+
+/* ✨ Анимации */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.badge {
+    background-color: red;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+    vertical-align: top;
+    margin-left: 4px;
+}

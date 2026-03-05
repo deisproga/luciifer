@@ -1,0 +1,20 @@
+{% extends "tasks/base.html" %}
+{% block content %}
+<h2>Профиль: {{ profile_user.username }}</h2>
+<div class="profile-meta">
+  <img src="{{ profile_user.avatar.url }}" alt="" width="96" onerror="this.style.display='none'">
+  <p>Ранг: {{ profile_user.get_rank_display|default:'—' }}</p>
+  <p>Очки: {{ profile_user.score }}</p>
+  {% if user != profile_user %}
+    <a class="btn" href="{% url 'messaging:compose_to' profile_user.username %}">Написать</a>
+    <a class="btn" href="{% url 'messaging:thread' profile_user.username %}">Открыть чат</a>
+  {% endif %}
+</div>
+
+<h3>Грехи пользователя</h3>
+{% for s in sins %}
+  <div class="task-card">{{ s.text }}</div>
+{% empty %}
+  <p>Грехов не найдено.</p>
+{% endfor %}
+{% endblock %}
